@@ -33,7 +33,7 @@ def initialize_tables():
         ]
         for seq_name, table_name in sequences:
             cur.execute(
-                f"SELECT setval(%s, COALESCE((SELECT MAX(id) FROM {table_name}), 1), (SELECT MAX(id) IS NOT NULL FROM {table_name}))",
+                f"SELECT setval(?, COALESCE((SELECT MAX(id) FROM {table_name}), 1), (SELECT MAX(id) IS NOT NULL FROM {table_name}))",
                 (seq_name,),
             )
 
