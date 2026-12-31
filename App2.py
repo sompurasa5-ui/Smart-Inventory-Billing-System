@@ -23,10 +23,13 @@ def initialize_tables():
         Sales.create_table()
         SaleItems.create_table()
 
-        
+        from seed_data import insert_sample_data
+        insert_sample_data()
 
         conn.commit()
         st.success("Database tables initialized successfully!")
+
+        
     except Exception as e:
         conn.rollback()  # Reset failed transaction so future queries work
         st.error(f"Error initializing tables: {e}")
