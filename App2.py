@@ -23,19 +23,7 @@ def initialize_tables():
         Sales.create_table()
         SaleItems.create_table()
 
-        cur = conn.cursor()
-        # Use COALESCE so it doesn't fail when a table is empty (MAX(id) is NULL)
-        sequences = [
-            ("customers_id_seq", "customers"),
-            ("products_id_seq", "products"),
-            ("sales_id_seq", "sales"),
-            ("sale_items_id_seq", "sale_items"),
-        ]
-        for seq_name, table_name in sequences:
-            cur.execute(
-                f"SELECT setval(?, COALESCE((SELECT MAX(id) FROM {table_name}), 1), (SELECT MAX(id) IS NOT NULL FROM {table_name}))",
-                (seq_name,),
-            )
+        
 
         conn.commit()
         st.success("Database tables initialized successfully!")
