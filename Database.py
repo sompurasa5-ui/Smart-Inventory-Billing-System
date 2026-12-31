@@ -1,13 +1,9 @@
-import psycopg2
+import sqlite3
 
 def connection():
-    con = psycopg2.connect(  
-        host = "localhost",
-        database = "ecommerce",
-        user = "postgres",
-        password = "sambhav",
-        port = "5432",
-    )
+    con = sqlite3.connect(  
+        "inventory.db", check_same_thread=False)
+    
 
     if con:
         print(">>>>> Connection Established")
