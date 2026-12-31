@@ -7,12 +7,11 @@ class SaleItems:
         cur = conn.cursor()
         cur.execute(
             """CREATE TABLE IF NOT EXISTS sale_items (
-            id SERIAL PRIMARY KEY,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
             sale_id INTEGER NOT NULL,
             product_id INTEGER NOT NULL,
             quantity INTEGER NOT NULL,
             price DECIMAL(10,2) NOT NULL,
-
 
             CONSTRAINT fk_sale_items_sale
                 FOREIGN KEY(sale_id)
@@ -23,9 +22,7 @@ class SaleItems:
                 FOREIGN KEY(product_id)
                 REFERENCES products(id)
                 ON DELETE CASCADE
-
             )"""
-            )
-        
+        )
         conn.commit()
         cur.close()
